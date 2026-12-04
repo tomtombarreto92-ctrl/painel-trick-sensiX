@@ -3,185 +3,162 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>PAINEL TRICK</title>
-
+<title>PAINEL TRICK SensiX</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#090909;
- color:white;
+ margin:0;background:#090909;color:white;
  font-family:Arial,sans-serif;
 }
 header{
- text-align:center;
- padding:35px 15px;
+ text-align:center;padding:35px 15px;
  background:linear-gradient(#310e12,#090909);
 }
-header h1{
- font-size:36px;
- margin:15px 0;
-}
+header h1{font-size:36px;margin:15px 0}
 .red{color:#ff3038}
-.sub{color:#aaa;font-size:12px;letter-spacing:2px}
+.sub{color:#aaa;letter-spacing:3px}
 main{max-width:520px;margin:auto;padding:15px}
-.platform{display:flex;gap:10px;margin-bottom:20px}
+.platform{display:flex;gap:10px;margin:20px 0}
 button{
- cursor:pointer;
- color:white;
- font-weight:bold;
- border-radius:13px;
- padding:15px;
- border:1px solid #444;
- background:#242424;
+ cursor:pointer;color:white;font-weight:bold;
+ border-radius:14px;padding:17px;
+ border:1px solid #444;background:#242424;
+ font-size:16px;
 }
 .platform button{flex:1}
-.platform button.selected{
- background:#49151a;
- border-color:#ff3038;
+button.selected,.action{
+ background:#421519;border:1px solid #ff3038;
 }
-.card{
- background:#171717;
- border:1px solid #383838;
- border-radius:20px;
- padding:18px;
- margin:15px 0;
+.panel{
+ background:linear-gradient(145deg,#191919,#101010);
+ border:1px solid #393939;
+ border-radius:25px;padding:22px;
+ margin-bottom:20px;
 }
-.top{
- display:flex;
- align-items:center;
- gap:12px;
-}
-.icon{
- background:#351317;
- border:1px solid #873039;
- border-radius:13px;
- padding:13px;
- font-size:23px;
+.top{display:flex;align-items:center;gap:15px}
+.emoji{
+ background:#321316;border:1px solid #96343b;
+ border-radius:18px;padding:16px;font-size:28px;
 }
 .info{flex:1}
-.name{font-size:17px;font-weight:bold}
-.desc{font-size:12px;color:#aaa;margin-top:6px}
-.toggle{min-width:105px}
-.toggle.active{
- background:#a51d27;
- border-color:#ff555c;
-}
-.status{
- margin-top:15px;
- font-size:12px;
- color:#aaa;
-}
-.status span{color:#ff626a;font-weight:bold}
+.info h2{margin:0 0 10px;font-size:23px}
+.info p{color:#aaa;margin:0}
+.open{min-width:115px}
+.status{margin-top:18px;color:#aaa}
+.status span{color:#ff6870;font-weight:bold}
 .details{
- display:none;
- background:#0c0c0c;
- padding:13px;
- margin-top:15px;
- border-radius:10px;
- font-size:13px;
- line-height:1.5;
- color:#ddd;
+ display:none;margin-top:20px;padding-top:15px;
+ border-top:1px solid #444;color:#ccc;line-height:1.6;
 }
 .details.show{display:block}
-footer{
- text-align:center;
- color:#777;
- font-size:11px;
- padding:25px 5px;
-}
+.details button{width:100%;margin-top:10px}
+footer{text-align:center;color:#666;padding:25px}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="sub">CONFIGURAÇÃO • PERFORMANCE</div>
+ <div class="red">CONFIGURAÇÃO • COMPATIBILIDADE • DESEMPENHO</div>
  <h1>PAINEL <span class="red">TRICK</span></h1>
- <div class="sub">ANDROID • IPHONE</div>
+ <div class="sub">SENSIX • ANDROID • IPHONE</div>
 </header>
 
 <main>
 
 <div class="platform">
- <button class="selected" onclick="platform(this)">ANDROID</button>
- <button onclick="platform(this)">IPHONE</button>
+ <button id="android" class="selected" onclick="platform('ANDROID')">ANDROID</button>
+ <button id="iphone" onclick="platform('IPHONE')">IPHONE</button>
 </div>
 
-<div class="card">
+<section class="panel">
  <div class="top">
-  <div class="icon">🎯</div>
+  <div class="emoji">🎯</div>
   <div class="info">
-   <div class="name">AIMBOT</div>
-   <div class="desc">Central de configuração</div>
+   <h2>AIMBOT</h2>
+   <p>Área de informação e configuração</p>
   </div>
-  <button class="toggle" onclick="toggle(this,'aim')">ABRIR</button>
+  <button class="open" onclick="toggle('aim')">ABRIR</button>
  </div>
- <div class="status">STATUS: <span id="aim">FECHADO</span></div>
- <div class="details">
-  Área de informações do AIMBOT.
-  Este painel não controla a mira dentro do Free Fire.
+ <div class="status">PAINEL: <span id="saim">FECHADO</span></div>
+ <div class="details" id="aim">
+  <h3 class="red">ASSISTENTE DE MIRA</h3>
+  Configure sua referência de mira usando as opções oficiais do jogo.
+  <p>Este módulo não injeta código, não altera o jogo e não realiza mira automática.</p>
+  <button onclick="alert('Consulte as configurações oficiais de sensibilidade do jogo.')">CONFIGURAÇÕES DE MIRA</button>
  </div>
-</div>
+</section>
 
-<div class="card">
+<section class="panel">
  <div class="top">
-  <div class="icon">🐌</div>
+  <div class="emoji">🐌</div>
   <div class="info">
-   <div class="name">BONECO LENTO</div>
-   <div class="desc">Configuração e informações</div>
+   <h2>BONECO LENTO</h2>
+   <p>Guia de ajustes permitidos</p>
   </div>
-  <button class="toggle" onclick="toggle(this,'boneco')">ABRIR</button>
+  <button class="open" onclick="toggle('boneco')">ABRIR</button>
  </div>
- <div class="status">STATUS: <span id="boneco">FECHADO</span></div>
- <div class="details">
-  Área de configuração do Boneco Lento.
-  Alterações na velocidade dos personagens não são aplicadas ao jogo.
+ <div class="status">PAINEL: <span id="sboneco">FECHADO</span></div>
+ <div class="details" id="boneco">
+  <h3 class="red">BONECO LENTO</h3>
+  Guia de configuração:
+  <ul>
+   <li>Confira os controles oficiais.</li>
+   <li>Verifique a sensibilidade.</li>
+   <li>Confira as opções de desempenho.</li>
+   <li>Use somente ajustes disponíveis no aparelho e no jogo.</li>
+  </ul>
+  <button onclick="alert('Guia de ajustes exibido!')">VERIFICAR AJUSTES</button>
  </div>
-</div>
+</section>
 
-<div class="card">
+<section class="panel">
  <div class="top">
-  <div class="icon">⚡</div>
+  <div class="emoji">⚡</div>
   <div class="info">
-   <div class="name">120 FPS</div>
-   <div class="desc">Compatibilidade de desempenho</div>
+   <h2>120 FPS</h2>
+   <p>Verificação de compatibilidade</p>
   </div>
-  <button class="toggle" onclick="toggle(this,'fps')">ABRIR</button>
+  <button class="open" onclick="verifyFPS()">VERIFICAR</button>
  </div>
- <div class="status">STATUS: <span id="fps">FECHADO</span></div>
- <div class="details">
-  A taxa de quadros depende do aparelho e do suporte oficial do jogo.
-  Consulte as configurações de tela e gráficos.
+ <div class="status">PAINEL: <span id="sfps">NÃO VERIFICADO</span></div>
+ <div class="details" id="fps">
+  <h3 class="red">COMPATIBILIDADE</h3>
+  <p id="fpsresult">Verifique seu aparelho.</p>
+  A taxa real de FPS depende da tela, do aparelho e do suporte oferecido pelo jogo.
  </div>
-</div>
+</section>
 
-<footer>PAINEL TRICK • V1.0</footer>
-
+<footer>
+ PAINEL TRICK • SENSIX • V1.0
+ <p>Ferramenta informativa. Não modifica arquivos do jogo.</p>
+</footer>
 </main>
 
 <script>
-function platform(btn){
- document.querySelectorAll('.platform button')
- .forEach(b=>b.classList.remove('selected'));
- btn.classList.add('selected');
+function platform(name){
+ document.getElementById('android').classList.toggle('selected',name==='ANDROID');
+ document.getElementById('iphone').classList.toggle('selected',name==='IPHONE');
 }
 
-function toggle(btn,id){
- const card=btn.closest('.card');
- const details=card.querySelector('.details');
- const opened=!details.classList.contains('show');
+function toggle(id){
+ const el=document.getElementById(id);
+ el.classList.toggle('show');
+ const status=document.getElementById('s'+id);
+ status.textContent=el.classList.contains('show')?'ABERTO':'FECHADO';
+}
 
- details.classList.toggle('show',opened);
- btn.classList.toggle('active',opened);
- btn.textContent=opened?'FECHAR':'ABRIR';
-
- document.getElementById(id).textContent=
- opened?'ABERTO':'FECHADO';
+function verifyFPS(){
+ const el=document.getElementById('fps');
+ el.classList.add('show');
+ document.getElementById('sfps').textContent='CONSULTADO';
+ const cores=navigator.hardwareConcurrency||'Não informado';
+ document.getElementById('fpsresult').textContent=
+ 'Navegador: '+navigator.userAgent+
+ ' | Núcleos informados: '+cores+
+ '. Não é possível confirmar 120 FPS apenas pelo navegador.';
 }
 </script>
-
 </body>
 </html>
