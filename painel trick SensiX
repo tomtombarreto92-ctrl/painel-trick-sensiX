@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>PAINEL TRICK</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090909;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;
+ padding:35px 15px;
+ background:linear-gradient(#310e12,#090909);
+}
+header h1{
+ font-size:36px;
+ margin:15px 0;
+}
+.red{color:#ff3038}
+.sub{color:#aaa;font-size:12px;letter-spacing:2px}
+main{max-width:520px;margin:auto;padding:15px}
+.platform{display:flex;gap:10px;margin-bottom:20px}
+button{
+ cursor:pointer;
+ color:white;
+ font-weight:bold;
+ border-radius:13px;
+ padding:15px;
+ border:1px solid #444;
+ background:#242424;
+}
+.platform button{flex:1}
+.platform button.selected{
+ background:#49151a;
+ border-color:#ff3038;
+}
+.card{
+ background:#171717;
+ border:1px solid #383838;
+ border-radius:20px;
+ padding:18px;
+ margin:15px 0;
+}
+.top{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.icon{
+ background:#351317;
+ border:1px solid #873039;
+ border-radius:13px;
+ padding:13px;
+ font-size:23px;
+}
+.info{flex:1}
+.name{font-size:17px;font-weight:bold}
+.desc{font-size:12px;color:#aaa;margin-top:6px}
+.toggle{min-width:105px}
+.toggle.active{
+ background:#a51d27;
+ border-color:#ff555c;
+}
+.status{
+ margin-top:15px;
+ font-size:12px;
+ color:#aaa;
+}
+.status span{color:#ff626a;font-weight:bold}
+.details{
+ display:none;
+ background:#0c0c0c;
+ padding:13px;
+ margin-top:15px;
+ border-radius:10px;
+ font-size:13px;
+ line-height:1.5;
+ color:#ddd;
+}
+.details.show{display:block}
+footer{
+ text-align:center;
+ color:#777;
+ font-size:11px;
+ padding:25px 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="sub">CONFIGURAÇÃO • PERFORMANCE</div>
+ <h1>PAINEL <span class="red">TRICK</span></h1>
+ <div class="sub">ANDROID • IPHONE</div>
+</header>
+
+<main>
+
+<div class="platform">
+ <button class="selected" onclick="platform(this)">ANDROID</button>
+ <button onclick="platform(this)">IPHONE</button>
+</div>
+
+<div class="card">
+ <div class="top">
+  <div class="icon">🎯</div>
+  <div class="info">
+   <div class="name">AIMBOT</div>
+   <div class="desc">Central de configuração</div>
+  </div>
+  <button class="toggle" onclick="toggle(this,'aim')">ABRIR</button>
+ </div>
+ <div class="status">STATUS: <span id="aim">FECHADO</span></div>
+ <div class="details">
+  Área de informações do AIMBOT.
+  Este painel não controla a mira dentro do Free Fire.
+ </div>
+</div>
+
+<div class="card">
+ <div class="top">
+  <div class="icon">🐌</div>
+  <div class="info">
+   <div class="name">BONECO LENTO</div>
+   <div class="desc">Configuração e informações</div>
+  </div>
+  <button class="toggle" onclick="toggle(this,'boneco')">ABRIR</button>
+ </div>
+ <div class="status">STATUS: <span id="boneco">FECHADO</span></div>
+ <div class="details">
+  Área de configuração do Boneco Lento.
+  Alterações na velocidade dos personagens não são aplicadas ao jogo.
+ </div>
+</div>
+
+<div class="card">
+ <div class="top">
+  <div class="icon">⚡</div>
+  <div class="info">
+   <div class="name">120 FPS</div>
+   <div class="desc">Compatibilidade de desempenho</div>
+  </div>
+  <button class="toggle" onclick="toggle(this,'fps')">ABRIR</button>
+ </div>
+ <div class="status">STATUS: <span id="fps">FECHADO</span></div>
+ <div class="details">
+  A taxa de quadros depende do aparelho e do suporte oficial do jogo.
+  Consulte as configurações de tela e gráficos.
+ </div>
+</div>
+
+<footer>PAINEL TRICK • V1.0</footer>
+
+</main>
+
+<script>
+function platform(btn){
+ document.querySelectorAll('.platform button')
+ .forEach(b=>b.classList.remove('selected'));
+ btn.classList.add('selected');
+}
+
+function toggle(btn,id){
+ const card=btn.closest('.card');
+ const details=card.querySelector('.details');
+ const opened=!details.classList.contains('show');
+
+ details.classList.toggle('show',opened);
+ btn.classList.toggle('active',opened);
+ btn.textContent=opened?'FECHAR':'ABRIR';
+
+ document.getElementById(id).textContent=
+ opened?'ABERTO':'FECHADO';
+}
+</script>
+
+</body>
+</html>
