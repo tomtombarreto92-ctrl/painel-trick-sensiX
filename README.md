@@ -1,0 +1,1 @@
+# painel-trick-sensiX
